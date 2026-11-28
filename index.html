@@ -413,5 +413,18 @@ document.querySelectorAll('.pic').forEach(b=>b.addEventListener('click',()=>{
 lb.addEventListener('click',()=>lb.close());
 }
 </script>
+<script>
+{
+const TOPIC='bday-93c9c90b333ffc1a';
+let quiet=false;
+try{
+  if(new URLSearchParams(location.search).has('quiet'))localStorage.setItem('bdayQuiet','1');
+  quiet=localStorage.getItem('bdayQuiet')==='1';
+}catch(e){}
+if(!quiet){
+  try{fetch('https://ntfy.sh/'+TOPIC+'?title='+encodeURIComponent('Birthday page')+'&tags=birthday',{method:'POST',body:'Someone just opened the birthday page',mode:'no-cors',keepalive:true}).catch(()=>{})}catch(e){}
+}
+}
+</script>
 </body>
 </html>
