@@ -97,14 +97,33 @@ h1{margin:0;font-weight:600;font-size:clamp(40px,7.2vw,96px);line-height:1.04;le
 .awake .open{opacity:1}
 .awake .shut,.awake .zz{opacity:0}
 
+.pup{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,96px);align-items:center}
+.ppol{justify-self:center;width:min(100%,440px);padding-bottom:44px}
+.pbtn{display:block;position:relative;width:100%;aspect-ratio:1;padding:0;border:0;background:#3a2d5e;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pbtn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.pbtn svg{position:absolute;inset:0;width:100%;height:100%}
+.w{fill:#f7f4ef;stroke:#d6cec4;stroke-width:1.5}
+.tail{transform-origin:252px 316px;animation:wag .5s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
+.happy .tail{animation-duration:.16s}
+#pup{transform-origin:200px 344px}
+#pup.hop{animation:hop .6s ease-out}
+@keyframes hop{30%{transform:translateY(-22px)}55%{transform:scale(1.05,.95)}78%{transform:scale(.99,1.01)}}
+.hrt{fill:#ff7a9c;transform-box:fill-box;transform-origin:center;animation:rise 1.5s ease-out both}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-100px) scale(1.15)}}
+.bubble{position:relative;background:var(--paper);color:var(--pen);border-radius:32px;padding:clamp(24px,3vw,36px) clamp(26px,3.4vw,40px);box-shadow:0 1px 1px rgba(0,0,0,.35),0 18px 34px -18px rgba(0,0,0,.75)}
+.bubble::before{content:"";position:absolute;left:-28px;top:calc(50% - 20px);width:30px;height:40px;background:var(--paper);clip-path:polygon(100% 0,0 55%,100% 100%)}
+.bubble p{margin:0;font:700 clamp(38px,4.6vw,60px)/1.1 Caveat,cursive}
+#pstat{margin:22px 0 0 8px;font:500 clamp(24px,2.4vw,28px)/1.2 Caveat,cursive;color:var(--soft)}
+
 dialog{padding:0;border:0;background:transparent;max-width:94vw;max-height:92vh}
 dialog::backdrop{background:rgba(10,8,22,.88)}
 dialog img{display:block;max-width:94vw;max-height:88vh;width:auto;height:auto;border:10px solid var(--paper)}
 dialog p{margin:10px 0 0;text-align:center;font:500 20px/1 Caveat,cursive;color:var(--soft)}
 
-@media(max-width:760px){.letter{grid-template-columns:minmax(0,1fr)}.letter .pol{width:min(86%,340px)}.koko{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "m";grid-template-rows:auto}.koko h2{margin-bottom:14px}.kpol{width:min(94%,400px)}}
+@media(max-width:760px){.letter{grid-template-columns:minmax(0,1fr)}.letter .pol{width:min(86%,340px)}.koko{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "m";grid-template-rows:auto}.koko h2{margin-bottom:14px}.kpol{width:min(94%,400px)}.pup{grid-template-columns:minmax(0,1fr);gap:30px}.pside{display:contents}.bubble{order:-1;margin-bottom:10px}#pstat{order:1;margin:0;text-align:center}.bubble::before{left:22%;top:auto;bottom:-26px;width:40px;height:28px;clip-path:polygon(0 0,100% 0,25% 100%)}.ppol{width:min(94%,400px)}}
 @media(max-width:600px){.head{gap:10px}.wish{gap:10px 16px}}
-@media(prefers-reduced-motion:reduce){.fl{animation:none}.out .smoke{animation:none}.pol,.btn{transition:none}.kbreath,.squish .kpop{animation:none}.zz text{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.fl{animation:none}.out .smoke{animation:none}.pol,.btn{transition:none}.kbreath,.squish .kpop{animation:none}.zz text{animation:none;opacity:1}.tail,#pup.hop{animation:none}}
 </style>
 </head>
 <body>
@@ -216,6 +235,59 @@ dialog p{margin:10px 0 0;text-align:center;font:500 20px/1 Caveat,cursive;color:
           <div class="kleaves" id="kleaves" aria-hidden="true"></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="band gallery">
+    <div class="wrap">
+      <div class="pup">
+        <figure class="pol ppol" style="--r:1.5deg">
+          <button class="pbtn" id="pbtn" type="button" aria-label="A black and white puppy. Tap to send hearts.">
+            <svg viewBox="0 0 400 400" aria-hidden="true">
+              <defs>
+                <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2d5e"/><stop offset="1" stop-color="#5a3e6e"/></linearGradient>
+                <radialGradient id="lamp" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".4"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+                <clipPath id="pbody"><ellipse cx="200" cy="282" rx="62" ry="64"/></clipPath>
+                <path id="heart" d="M0 -6C0 -14 12 -14 12 -6C12 -14 24 -14 24 -6C24 4 12 10 12 14C12 10 0 4 0 -6Z"/>
+              </defs>
+              <rect width="400" height="400" fill="url(#room)"/>
+              <rect width="400" height="400" fill="url(#lamp)"/>
+              <rect y="318" width="400" height="82" fill="#2c2246"/>
+              <ellipse cx="200" cy="352" rx="132" ry="30" fill="#b23d63"/>
+              <ellipse cx="200" cy="344" rx="132" ry="26" fill="#d94b76"/>
+              <ellipse cx="200" cy="342" rx="100" ry="16" fill="#e46b8f"/>
+              <g id="pup">
+                <g class="tail"><path d="M252 316C286 306 300 280 296 252" fill="none" stroke="#f7f4ef" stroke-width="16" stroke-linecap="round"/><path d="M297 262C298 258 297 254 296 250" fill="none" stroke="#24202c" stroke-width="16" stroke-linecap="round"/></g>
+                <ellipse class="w" cx="146" cy="334" rx="30" ry="14"/><ellipse class="w" cx="254" cy="334" rx="30" ry="14"/>
+                <ellipse class="w" cx="200" cy="282" rx="62" ry="64"/>
+                <ellipse cx="240" cy="262" rx="26" ry="22" fill="#24202c" clip-path="url(#pbody)"/>
+                <ellipse cx="200" cy="268" rx="30" ry="34" fill="#fffdf9"/>
+                <rect class="w" x="170" y="284" width="26" height="60" rx="13"/><rect class="w" x="204" y="284" width="26" height="60" rx="13"/>
+                <path d="M178 336v6M186 336v6M212 336v6M220 336v6" stroke="#cfc6bb" stroke-width="2" stroke-linecap="round"/>
+                <path d="M156 236q44 22 88 0" fill="none" stroke="#ffc966" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="200" cy="254" r="8" fill="#ffc966"/><circle cx="200" cy="254" r="3" fill="#c9932f"/>
+                <ellipse class="w" cx="200" cy="180" rx="70" ry="62"/>
+                <ellipse cx="172" cy="172" rx="24" ry="21" fill="#24202c"/>
+                <ellipse cx="136" cy="168" rx="22" ry="44" transform="rotate(22 136 168)" fill="#24202c"/>
+                <ellipse cx="264" cy="168" rx="22" ry="44" transform="rotate(-22 264 168)" fill="#24202c"/>
+                <circle cx="172" cy="176" r="10" fill="#1a1622" stroke="#5a5468" stroke-width="2"/><circle cx="228" cy="176" r="10" fill="#1a1622"/>
+                <circle cx="168" cy="172" r="3.8" fill="#fff"/><circle cx="175.5" cy="180" r="1.7" fill="#fff"/><circle cx="224" cy="172" r="3.8" fill="#fff"/><circle cx="231.5" cy="180" r="1.7" fill="#fff"/>
+                <path d="M164 189q8 4 16 0M220 189q8 4 16 0" fill="none" stroke="#9fd3ff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+                <ellipse cx="200" cy="206" rx="32" ry="23" fill="#fffdf9"/>
+                <ellipse cx="156" cy="204" rx="10" ry="6" fill="#f2a0b5" opacity=".7"/><ellipse cx="244" cy="204" rx="10" ry="6" fill="#f2a0b5" opacity=".7"/>
+                <path d="M194 212h12v7a6 6 0 0 1 -12 0z" fill="#f28aa5"/>
+                <ellipse cx="200" cy="196" rx="12" ry="8.5" fill="#1a1622"/><ellipse cx="196" cy="193" rx="3.5" ry="2" fill="#6e6788"/>
+                <path d="M200 204v5M188 208q6 7 12 1q6 6 12 -1" fill="none" stroke="#1a1622" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+              <g id="hearts"></g>
+            </svg>
+          </button>
+        </figure>
+        <div class="pside">
+          <div class="bubble"><p>You're doing great mama🥹🫶</p></div>
+          <p id="pstat" aria-live="polite">Tap the puppy.</p>
+        </div>
+      </div>
       <div class="end">
         <svg id="one" viewBox="0 0 60 150" aria-hidden="true"></svg>
         <p><strong>Happy birthday Ellie</strong>November 27, 2026</p>
@@ -317,6 +389,20 @@ kb.addEventListener('click',()=>{
   kleaf.forEach((e,j)=>e.classList.toggle('on',j<kn));
   ks.classList.remove('squish');void ks.getBoundingClientRect();ks.classList.add('squish');
   ks.classList.add('awake');clearTimeout(kt);kt=setTimeout(()=>ks.classList.remove('awake'),650);
+});
+
+const pb=document.getElementById('pbtn'),psvg=pb.querySelector('svg'),pup=document.getElementById('pup'),hearts=document.getElementById('hearts'),pstat=document.getElementById('pstat');
+let pn=0,pt=0;
+pb.addEventListener('click',()=>{
+  pup.classList.remove('hop');void pup.getBoundingClientRect();pup.classList.add('hop');
+  psvg.classList.add('happy');clearTimeout(pt);pt=setTimeout(()=>psvg.classList.remove('happy'),1600);
+  for(let j=0;j<3;j++){
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('transform',`translate(${(150+Math.random()*76).toFixed(0)} ${(96+Math.random()*24).toFixed(0)})`);
+    g.innerHTML=`<use href="#heart" class="hrt" style="--dx:${(Math.random()*60-30).toFixed(0)}px;animation-delay:${j*120}ms"/>`;
+    hearts.appendChild(g);setTimeout(()=>g.remove(),1900);
+  }
+  pn+=3;pstat.textContent=`${pn} puppy hearts`;
 });
 
 const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
