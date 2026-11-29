@@ -119,17 +119,13 @@ h1{margin:0;font-weight:600;font-size:clamp(40px,7.2vw,96px);line-height:1.04;le
 .close .pol{justify-self:center;width:min(100%,360px)}
 .close .pol img{width:100%;height:auto}
 .miss{margin:0;max-width:16ch;font:700 clamp(40px,5.2vw,72px)/1.15 Caveat,cursive;color:var(--ink)}
-.heart{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);margin-top:clamp(48px,7vw,104px)}
-.say2{margin:0;justify-self:end;max-width:15ch;text-align:right;font:700 clamp(36px,4.6vw,64px)/1.15 Caveat,cursive;color:var(--ink)}
-.close .vpol{width:min(100%,320px);padding-bottom:44px}
-.vpol video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#000;cursor:pointer}
 
 dialog{padding:0;border:0;background:transparent;max-width:94vw;max-height:92vh}
 dialog::backdrop{background:rgba(10,8,22,.88)}
 dialog img{display:block;max-width:94vw;max-height:88vh;width:auto;height:auto;border:10px solid var(--paper)}
 dialog p{margin:10px 0 0;text-align:center;font:500 20px/1 Caveat,cursive;color:var(--soft)}
 
-@media(max-width:760px){.letter{grid-template-columns:minmax(0,1fr)}.letter .pol{width:min(86%,340px)}.koko{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "m";grid-template-rows:auto}.koko h2{margin-bottom:14px}.kpol{width:min(94%,400px)}.pup{grid-template-columns:minmax(0,1fr);gap:30px}.pside{display:contents}.bubble{order:-1;margin-bottom:10px}#pstat{order:1;margin:0;text-align:center}.bubble::before{left:22%;top:auto;bottom:-26px;width:40px;height:28px;clip-path:polygon(0 0,100% 0,25% 100%)}.ppol{width:min(94%,400px)}.close{grid-template-columns:minmax(0,1fr)}.close .pol{width:min(86%,340px)}.heart{grid-template-columns:minmax(0,1fr)}.say2{justify-self:start;text-align:left}.close .vpol{width:min(78%,300px)}}
+@media(max-width:760px){.letter{grid-template-columns:minmax(0,1fr)}.letter .pol{width:min(86%,340px)}.koko{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "m";grid-template-rows:auto}.koko h2{margin-bottom:14px}.kpol{width:min(94%,400px)}.pup{grid-template-columns:minmax(0,1fr);gap:30px}.pside{display:contents}.bubble{order:-1;margin-bottom:10px}#pstat{order:1;margin:0;text-align:center}.bubble::before{left:22%;top:auto;bottom:-26px;width:40px;height:28px;clip-path:polygon(0 0,100% 0,25% 100%)}.ppol{width:min(94%,400px)}.close{grid-template-columns:minmax(0,1fr)}.close .pol{width:min(86%,340px)}}
 @media(max-width:600px){.head{gap:10px}.wish{gap:10px 16px}}
 @media(prefers-reduced-motion:reduce){.fl{animation:none}.out .smoke{animation:none}.pol,.btn{transition:none}.kbreath,.squish .kpop{animation:none}.zz text{animation:none;opacity:1}.tail,#pup.hop{animation:none}}
 </style>
@@ -311,12 +307,6 @@ dialog p{margin:10px 0 0;text-align:center;font:500 20px/1 Caveat,cursive;color:
       </figure>
       <p class="miss">I miss you... and I pray the best for you always...</p>
     </div>
-    <div class="wrap close heart">
-      <p class="say2">To make you smile and giggle, here's a heart I made</p>
-      <figure class="pol vpol" style="--r:2deg">
-        <video id="heartvid" src="videos/heart.mp4" poster="videos/heart.jpg" width="720" height="1280" muted loop playsinline autoplay preload="metadata" aria-label="Video of a heart made with two arms"></video>
-      </figure>
-    </div>
   </section>
 </main>
 
@@ -428,13 +418,6 @@ pb.addEventListener('click',()=>{
   }
   pn+=3;pstat.textContent=`${pn} puppy hearts`;
 });
-
-const hv=document.getElementById('heartvid');
-if(hv){
-  hv.muted=true;
-  hv.addEventListener('click',()=>{hv.paused?hv.play().catch(()=>{}):hv.pause()});
-  try{new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){hv.currentTime=0;hv.play().catch(()=>{})}else hv.pause()}),{threshold:.4}).observe(hv)}catch(e){}
-}
 
 const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
 document.querySelectorAll('.pic').forEach(b=>b.addEventListener('click',()=>{
