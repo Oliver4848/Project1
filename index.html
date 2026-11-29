@@ -114,7 +114,23 @@ h1{margin:0;font-weight:600;font-size:clamp(40px,7.2vw,96px);line-height:1.04;le
 .bubble{position:relative;background:var(--paper);color:var(--pen);border-radius:32px;padding:clamp(24px,3vw,36px) clamp(26px,3.4vw,40px);box-shadow:0 1px 1px rgba(0,0,0,.35),0 18px 34px -18px rgba(0,0,0,.75)}
 .bubble::before{content:"";position:absolute;left:-28px;top:calc(50% - 20px);width:30px;height:40px;background:var(--paper);clip-path:polygon(100% 0,0 55%,100% 100%)}
 .bubble p{margin:0;font:700 clamp(38px,4.6vw,60px)/1.1 Caveat,cursive}
-#pstat{margin:22px 0 0 8px;font:500 clamp(24px,2.4vw,28px)/1.2 Caveat,cursive;color:var(--soft)}
+#pstat{margin:18px 0 0 8px;font:500 clamp(22px,2.2vw,26px)/1.2 Caveat,cursive;color:var(--soft);overflow-wrap:anywhere}
+.bubble p.long{font-size:clamp(28px,2.8vw,36px);line-height:1.2}
+.pctl{display:grid;gap:14px;margin-top:26px}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.btn:disabled{opacity:.5;cursor:default;box-shadow:none}
+#pscore{font-size:15px;line-height:1.4;color:var(--soft);flex:1 1 12em}
+.talk{display:flex;gap:8px}
+.talk input{flex:1;min-width:0;font:16px/1.3 Fraunces,Georgia,serif;color:var(--pen);background:var(--paper);border:0;border-radius:999px;padding:12px 18px;min-height:50px}
+.talk input::placeholder{color:#7d7590}
+.talk input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 20px/1 Caveat,cursive;color:var(--soft);background:rgba(246,239,228,.07);border:1px solid rgba(246,239,228,.22);border-radius:999px;padding:9px 15px;min-height:42px;cursor:pointer}
+.chip:hover{color:var(--ink);border-color:var(--gold)}
+.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#phead{transform-origin:200px 236px}
+.tilt #phead{animation:tilt 1.1s ease-in-out}
+@keyframes tilt{30%,70%{transform:rotate(-12deg)}}
 .close{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:center;padding-bottom:clamp(24px,4vw,56px)}
 .close .pol{justify-self:center;width:min(100%,360px)}
 .close .pol img{width:100%;height:auto}
@@ -125,9 +141,9 @@ dialog::backdrop{background:rgba(10,8,22,.88)}
 dialog img{display:block;max-width:94vw;max-height:88vh;width:auto;height:auto;border:10px solid var(--paper)}
 dialog p{margin:10px 0 0;text-align:center;font:500 20px/1 Caveat,cursive;color:var(--soft)}
 
-@media(max-width:760px){.letter{grid-template-columns:minmax(0,1fr)}.letter .pol{width:min(86%,340px)}.koko{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "m";grid-template-rows:auto}.koko h2{margin-bottom:14px}.kpol{width:min(94%,400px)}.pup{grid-template-columns:minmax(0,1fr);gap:30px}.pside{display:contents}.bubble{order:-1;margin-bottom:10px}#pstat{order:1;margin:0;text-align:center}.bubble::before{left:22%;top:auto;bottom:-26px;width:40px;height:28px;clip-path:polygon(0 0,100% 0,25% 100%)}.ppol{width:min(94%,400px)}.close{grid-template-columns:minmax(0,1fr)}.close .pol{width:min(86%,340px)}}
+@media(max-width:760px){.letter{grid-template-columns:minmax(0,1fr)}.letter .pol{width:min(86%,340px)}.koko{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "m";grid-template-rows:auto}.koko h2{margin-bottom:14px}.kpol{width:min(94%,400px)}.pup{grid-template-columns:minmax(0,1fr);gap:24px}.pside{display:contents}.bubble{order:1;margin-top:8px}.pctl{order:2;margin:0}#pstat{order:3;margin:0}.bubble::before{left:22%;top:-26px;width:40px;height:28px;clip-path:polygon(25% 0,100% 100%,0 100%)}.ppol{width:min(94%,400px)}.close{grid-template-columns:minmax(0,1fr)}.close .pol{width:min(86%,340px)}}
 @media(max-width:600px){.head{gap:10px}.wish{gap:10px 16px}}
-@media(prefers-reduced-motion:reduce){.fl{animation:none}.out .smoke{animation:none}.pol,.btn{transition:none}.kbreath,.squish .kpop{animation:none}.zz text{animation:none;opacity:1}.tail,#pup.hop{animation:none}}
+@media(prefers-reduced-motion:reduce){.fl{animation:none}.out .smoke{animation:none}.pol,.btn{transition:none}.kbreath,.squish .kpop{animation:none}.zz text{animation:none;opacity:1}.tail,#pup.hop,.tilt #phead{animation:none}}
 </style>
 </head>
 <body>
@@ -260,7 +276,7 @@ dialog p{margin:10px 0 0;text-align:center;font:500 20px/1 Caveat,cursive;color:
               <ellipse cx="200" cy="352" rx="132" ry="30" fill="#b23d63"/>
               <ellipse cx="200" cy="344" rx="132" ry="26" fill="#d94b76"/>
               <ellipse cx="200" cy="342" rx="100" ry="16" fill="#e46b8f"/>
-              <g id="pup">
+              <g id="pjump"><g id="pup">
                 <g class="tail"><path d="M252 316C286 306 300 280 296 252" fill="none" stroke="#f7f4ef" stroke-width="16" stroke-linecap="round"/><path d="M297 262C298 258 297 254 296 250" fill="none" stroke="#24202c" stroke-width="16" stroke-linecap="round"/></g>
                 <ellipse class="w" cx="146" cy="334" rx="30" ry="14"/><ellipse class="w" cx="254" cy="334" rx="30" ry="14"/>
                 <ellipse class="w" cx="200" cy="282" rx="62" ry="64"/>
@@ -270,7 +286,7 @@ dialog p{margin:10px 0 0;text-align:center;font:500 20px/1 Caveat,cursive;color:
                 <path d="M178 336v6M186 336v6M212 336v6M220 336v6" stroke="#cfc6bb" stroke-width="2" stroke-linecap="round"/>
                 <path d="M156 236q44 22 88 0" fill="none" stroke="#ffc966" stroke-width="10" stroke-linecap="round"/>
                 <circle cx="200" cy="254" r="8" fill="#ffc966"/><circle cx="200" cy="254" r="3" fill="#c9932f"/>
-                <ellipse class="w" cx="200" cy="180" rx="70" ry="62"/>
+                <g id="phead"><ellipse class="w" cx="200" cy="180" rx="70" ry="62"/>
                 <ellipse cx="172" cy="172" rx="24" ry="21" fill="#24202c"/>
                 <ellipse cx="136" cy="168" rx="22" ry="44" transform="rotate(22 136 168)" fill="#24202c"/>
                 <ellipse cx="264" cy="168" rx="22" ry="44" transform="rotate(-22 264 168)" fill="#24202c"/>
@@ -281,15 +297,22 @@ dialog p{margin:10px 0 0;text-align:center;font:500 20px/1 Caveat,cursive;color:
                 <ellipse cx="156" cy="204" rx="10" ry="6" fill="#f2a0b5" opacity=".7"/><ellipse cx="244" cy="204" rx="10" ry="6" fill="#f2a0b5" opacity=".7"/>
                 <path d="M194 212h12v7a6 6 0 0 1 -12 0z" fill="#f28aa5"/>
                 <ellipse cx="200" cy="196" rx="12" ry="8.5" fill="#1a1622"/><ellipse cx="196" cy="193" rx="3.5" ry="2" fill="#6e6788"/>
-                <path d="M200 204v5M188 208q6 7 12 1q6 6 12 -1" fill="none" stroke="#1a1622" stroke-width="2.4" stroke-linecap="round"/>
-              </g>
+                <path d="M200 204v5M188 208q6 7 12 1q6 6 12 -1" fill="none" stroke="#1a1622" stroke-width="2.4" stroke-linecap="round"/></g>
+              </g></g>
+              <ellipse id="bshadow" cx="200" cy="364" rx="11" ry="3.5" fill="#120d22" opacity="0"/>
+              <g id="ball" opacity="0" transform="translate(-40 100)"><circle r="11" fill="#d9ec4a"/><path d="M-9 -6q9 6 0 12M9 -6q-9 6 0 12" fill="none" stroke="#fffbe6" stroke-width="1.8" stroke-linecap="round"/></g>
               <g id="hearts"></g>
             </svg>
           </button>
         </figure>
         <div class="pside">
-          <div class="bubble"><p>You're doing great mama🥹🫶</p></div>
-          <p id="pstat" aria-live="polite">Tap the puppy.</p>
+          <div class="bubble"><p id="psay" aria-live="polite">You're doing great mama🥹🫶</p></div>
+          <div class="pctl">
+            <div class="prow"><button class="btn" id="throw" type="button">Throw the ball</button><span id="pscore">Tap the puppy to jump when the ball flies by.</span></div>
+            <form class="talk" id="talk" autocomplete="off"><input id="talkin" type="text" maxlength="120" placeholder="Say something to the puppy" aria-label="Say something to the puppy"><button class="btn" type="submit">Send</button></form>
+            <div class="chips"><button class="chip" type="button">Hi puppy!</button><button class="chip" type="button">I'm tired</button><button class="chip" type="button">Do you love me?</button><button class="chip" type="button">Good pup!</button><button class="chip" type="button">Speak!</button></div>
+          </div>
+          <p id="pstat">Tap the puppy for pets.</p>
         </div>
       </div>
       <div class="end">
@@ -405,19 +428,97 @@ kb.addEventListener('click',()=>{
   ks.classList.add('awake');clearTimeout(kt);kt=setTimeout(()=>ks.classList.remove('awake'),650);
 });
 
-const pb=document.getElementById('pbtn'),psvg=pb.querySelector('svg'),pup=document.getElementById('pup'),hearts=document.getElementById('hearts'),pstat=document.getElementById('pstat');
-let pn=0,pt=0;
-pb.addEventListener('click',()=>{
-  pup.classList.remove('hop');void pup.getBoundingClientRect();pup.classList.add('hop');
-  psvg.classList.add('happy');clearTimeout(pt);pt=setTimeout(()=>psvg.classList.remove('happy'),1600);
-  for(let j=0;j<3;j++){
-    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
-    g.setAttribute('transform',`translate(${(150+Math.random()*76).toFixed(0)} ${(96+Math.random()*24).toFixed(0)})`);
-    g.innerHTML=`<use href="#heart" class="hrt" style="--dx:${(Math.random()*60-30).toFixed(0)}px;animation-delay:${j*120}ms"/>`;
-    hearts.appendChild(g);setTimeout(()=>g.remove(),1900);
+const NS='http://www.w3.org/2000/svg';
+const pb=document.getElementById('pbtn'),psvg=pb.querySelector('svg'),pup=document.getElementById('pup'),pj=document.getElementById('pjump'),hearts=document.getElementById('hearts');
+const ballG=document.getElementById('ball'),shadow=document.getElementById('bshadow'),thr=document.getElementById('throw');
+const psay=document.getElementById('psay'),pstat=document.getElementById('pstat'),pscore=document.getElementById('pscore');
+const HOME="You're doing great mama🥹🫶";
+const CATCH=["Got it!! Again, again!","Caught it! Did you see that?!","Best throw ever. Seriously.","Mmf! *tail wagging intensifies*","I caught it for you!"];
+const MISS=["Oops, too slow! One more?","So close! Throw it again?","I got distracted by how cool you are. Again?"];
+const PET=["Hehe, that tickles!","More pets please 🥺","You give the best pets in the world.","*happy wiggle*"];
+const POOL=["You don't have to have it all figured out to keep going.","Hard days don't last forever. Good ones are already on their way to you.","You're so much stronger than you think.","Look how far you've come. I saw every step.","The world is a little softer because you're in it.","Be gentle with yourself today. Your best is enough.","Every day you keep going is a brave day.","You deserve the same love you give everyone else.","Your smile is my favorite thing. The ball is second.","Good things are coming. I can smell them.","Rest isn't quitting. It's part of the journey.","Proud of you. Always.","Whatever happens, you've got people cheering for you. Me the loudest."];
+const R=[
+  [/(sad|tired|stress|hard|cry|rough|bad day|overwhelm|anxious|lonely|upset|down)/,["Come here. You don't have to be strong every second. I've got you.","It's okay to rest. You've carried so much this year, and you're still standing. I'm so proud of you.","Hard days don't get the last word. Good ones are coming.","Lean on me. That's what I'm here for."]],
+  [/(love)/,["I love you more than every ball in the whole world.","Love you to the moon and back. Twice.","So much. Like, my tail can't keep up."]],
+  [/(good (boy|girl|pup|dog)|who'?s a good)/,["Me!! I'm the good one! And you're the best mama.","Yes I am! And you're even better."]],
+  [/(birthday|bday)/,["Happy birthday!! 22 looks so good on you.","It's your day! You can have my favorite ball. Okay, you can borrow it."]],
+  [/(miss)/,["Missing someone just means they matter. And you matter so, so much."]],
+  [/(sleep|nap|bed)/,["Nap with me? Koko says naps are a love language."]],
+  [/(treat|food|hungry|snack|eat)/,["Did someone say treat?! You deserve one too. A big one."]],
+  [/(thank)/,["Always. That's what best friends are for."]],
+  [/(speak|bark|woof)/,["Woof! Woof woof! (That means you're amazing.)","WOOF! (Translation: I'm so happy you're here.)"]],
+  [/(sit|stay|paw|shake|roll over)/,["*sits very nicely* Do I get a hug now?"]],
+  [/(work|study|school|job|exam|class|test)/,["All that hard work is going to pay off. I just know it.","You work so hard. Don't forget to be proud of yourself too."]],
+  [/(pretty|cute|beautiful)/,["You're the pretty one. I'm just fluffy."]],
+  [/(who are you|your name|name)/,["I'm your biggest fan. That's my whole job."]],
+  [/\b(hi+|hey+|hello|helo|yo)\b/,["Hi mama! I've been waiting for you all day.","Hiii! You're here! Best part of my day."]],
+];
+let idleT=0,happyT=0,last='';
+const pick=a=>{let s,n=0;do{s=a[Math.floor(Math.random()*a.length)]}while(a.length>1&&s===last&&++n<9);last=s;return s};
+function say(t,stay){psay.textContent=t;psay.classList.toggle('long',t.length>34);clearTimeout(idleT);if(!stay)idleT=setTimeout(()=>say(HOME,true),14000)}
+function happy(ms){psvg.classList.add('happy');clearTimeout(happyT);happyT=setTimeout(()=>psvg.classList.remove('happy'),ms||1600)}
+function hop(){pup.classList.remove('hop');void pup.getBoundingClientRect();pup.classList.add('hop')}
+function burst(n,lift){for(let j=0;j<n;j++){const g=document.createElementNS(NS,'g');g.setAttribute('transform',`translate(${(150+Math.random()*76).toFixed(0)} ${(96+Math.random()*24-(lift||0)).toFixed(0)})`);g.innerHTML=`<use href="#heart" class="hrt" style="--dx:${(Math.random()*60-30).toFixed(0)}px;animation-delay:${j*120}ms"/>`;hearts.appendChild(g);setTimeout(()=>g.remove(),1900)}}
+
+let ball=null,jump=null,raf=0,caught=0,streak=0,best=0;
+const JT=560,JH=112;
+const jh=now=>{if(!jump)return 0;const p=(now-jump)/JT;return p>=1?0:JH*4*p*(1-p)};
+const ballAt=(p,dir)=>{const x=dir>0?-20+440*p:420-440*p,u=(x-200)/220;return{x,y:100+70*u*u}};
+const score=()=>{if(caught)pscore.textContent=`${caught} caught. Streak ${streak}, best ${best}.`};
+function endBall(){ball=null;ballG.setAttribute('opacity','0');shadow.setAttribute('opacity','0');thr.disabled=false}
+function loop(){if(!raf)raf=requestAnimationFrame(step)}
+function step(now){
+  raf=0;
+  if(jump&&now-jump>=JT)jump=null;
+  const h=jh(now);
+  pj.setAttribute('transform',`translate(0 ${(-h).toFixed(1)})`);
+  if(ball){
+    if(ball.held){
+      ballG.setAttribute('transform',`translate(200 ${(216-h).toFixed(1)})`);shadow.setAttribute('cx','200');
+      if(!jump&&now-ball.held>900)endBall();
+    }else{
+      const p=(now-ball.t0)/ball.dur;
+      if(p>=1){endBall();streak=0;score();say(pick(MISS))}
+      else{
+        const b=ballAt(p,ball.dir);
+        ballG.setAttribute('transform',`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${(p*720*ball.dir).toFixed(0)})`);shadow.setAttribute('cx',b.x.toFixed(1));
+        if(h>28&&Math.hypot(b.x-200,b.y-(206-h))<46){
+          ball.held=now;caught++;streak++;best=Math.max(best,streak);score();happy(2000);burst(2,h);
+          say(streak===3?"Three in a row! We make the best team.":streak===5?"Five!! I'm basically a pro now.":streak===10?"TEN?! You're the best thrower in the whole world.":pick(CATCH));
+        }
+      }
+    }
   }
-  pn+=3;pstat.textContent=`${pn} puppy hearts`;
+  if(ball||jump)loop();
+}
+function throwBall(){
+  if(ball)return;
+  ball={t0:performance.now(),dur:Math.max(1050,1900-streak*90),dir:Math.random()<.5?1:-1,held:0};
+  thr.disabled=true;ballG.setAttribute('opacity','1');shadow.setAttribute('opacity','.35');
+  say(pick(["Ready... ready...","Throw it! Throw it!","Ooh ooh ooh!"]),true);loop();
+}
+function doJump(){if(jump)return;jump=performance.now();loop()}
+thr.addEventListener('click',throwBall);
+pb.addEventListener('click',()=>{
+  if(ball&&!ball.held){doJump();return}
+  if(jump)return;
+  hop();happy();burst(3);say(pick(PET));
 });
+document.addEventListener('keydown',e=>{
+  if((e.code==='Space'||e.key==='ArrowUp')&&ball&&!ball.held&&!/INPUT|BUTTON|TEXTAREA/.test(e.target.tagName)){e.preventDefault();doJump()}
+});
+
+const talk=document.getElementById('talk'),inp=document.getElementById('talkin');
+function reply(txt){
+  const t=txt.toLowerCase();let pool=POOL;
+  for(const [re,a] of R)if(re.test(t)){pool=a;break}
+  pstat.textContent=`You said: "${txt}"`;
+  psvg.classList.remove('tilt');void psvg.getBoundingClientRect();psvg.classList.add('tilt');
+  say('...',true);
+  setTimeout(()=>{say(pick(pool));happy();if(Math.random()<.5)burst(2)},750);
+}
+talk.addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim().slice(0,120);if(!v)return;inp.value='';reply(v)});
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>reply(c.textContent)));
 
 const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
 document.querySelectorAll('.pic').forEach(b=>b.addEventListener('click',()=>{
