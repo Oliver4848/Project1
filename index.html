@@ -528,16 +528,26 @@ document.querySelectorAll('.pic').forEach(b=>b.addEventListener('click',()=>{
 lb.addEventListener('click',()=>lb.close());
 }
 </script>
+<style>.ntoast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100vw - 32px);background:#faf5ea;color:#2b2340;font:15px/1.45 Fraunces,Georgia,serif;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}</style>
 <script>
 {
 const TOPIC='bday-93c9c90b333ffc1a';
-let quiet=false;
+const q=new URLSearchParams(location.search);
+let quiet=false,tEl=null,tT=0;
+const toast=t=>{if(!tEl){tEl=document.createElement('div');tEl.className='ntoast';tEl.setAttribute('role','status');document.body.appendChild(tEl)}tEl.hidden=false;tEl.textContent=t;clearTimeout(tT);tT=setTimeout(()=>{tEl.hidden=true},10000)};
 try{
-  if(new URLSearchParams(location.search).has('quiet'))localStorage.setItem('bdayQuiet','1');
+  if(q.has('quiet')){localStorage.setItem('bdayQuiet','1');toast('Alerts are now muted in this browser. Open the link with ?unmute to turn them back on.')}
+  if(q.has('unmute')){localStorage.removeItem('bdayQuiet');toast('Alerts are back on in this browser.')}
   quiet=localStorage.getItem('bdayQuiet')==='1';
 }catch(e){}
-const ping=(msg,tag)=>{if(quiet)return;try{fetch('https://ntfy.sh/'+TOPIC+'?title='+encodeURIComponent('Birthday page')+'&tags='+tag,{method:'POST',body:msg,mode:'no-cors',keepalive:true}).catch(()=>{})}catch(e){}};
-ping('Someone just opened the birthday page','birthday');
+const url=tag=>'https://ntfy.sh/'+TOPIC+'?title='+encodeURIComponent('Birthday page')+'&tags='+tag;
+const ping=(msg,tag)=>{if(quiet)return;try{fetch(url(tag),{method:'POST',body:msg,keepalive:true}).catch(()=>{})}catch(e){}};
+if(q.has('test')){
+  toast('Sending a test alert...');
+  fetch(url('test_tube'),{method:'POST',body:'Test alert from the birthday page'})
+    .then(r=>r.ok?toast('Test alert sent. Check your phone.'+(quiet?' (Normal visits from this browser are muted.)':'')):r.json().then(j=>toast('Alert failed: '+(j.error||('error '+r.status))),()=>toast('Alert failed: error '+r.status)))
+    .catch(e=>toast('Alert failed: could not reach ntfy. '+(e&&e.message||'')));
+}else ping('Someone just opened the birthday page','birthday');
 const st=document.getElementById('status');let blown=false;
 if(st)new MutationObserver(()=>{if(!blown&&st.textContent.startsWith('Wish made')){blown=true;ping('The candles were just blown out. Wish made!','candle')}}).observe(st,{childList:true,characterData:true,subtree:true});
 }
