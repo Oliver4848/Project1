@@ -541,7 +541,7 @@ try{
   quiet=localStorage.getItem('bdayQuiet')==='1';
 }catch(e){}
 const url=tag=>'https://ntfy.sh/'+TOPIC+'?title='+encodeURIComponent('Birthday page')+'&tags='+tag;
-const ping=(msg,tag)=>{if(quiet)return;try{fetch(url(tag),{method:'POST',body:msg,keepalive:true}).catch(()=>{})}catch(e){}};
+const ping=(msg,tag)=>{if(quiet)return;try{fetch(url(tag),{method:'POST',body:msg}).catch(()=>{})}catch(e){}};
 if(q.has('test')){
   toast('Sending a test alert...');
   fetch(url('test_tube'),{method:'POST',body:'Test alert from the birthday page'})
