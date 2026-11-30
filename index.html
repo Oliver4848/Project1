@@ -541,15 +541,18 @@ try{
   quiet=localStorage.getItem('bdayQuiet')==='1';
 }catch(e){}
 const url=tag=>'https://ntfy.sh/'+TOPIC+'?title='+encodeURIComponent('Birthday page')+'&tags='+tag;
-const ping=(msg,tag)=>{if(quiet)return;try{fetch(url(tag),{method:'POST',body:msg}).catch(()=>{})}catch(e){}};
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSe2lQlgPdgzDZiBCmBuLPVyrIjYBTG_SDLe6V59-WRNfwpUow/formResponse';
+const log=ev=>{try{fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1816255081':ev})}).catch(()=>{})}catch(e){}};
+const ping=(msg,tag,ev)=>{if(quiet)return;try{fetch(url(tag),{method:'POST',body:msg}).catch(()=>{})}catch(e){}log(ev)};
 if(q.has('test')){
   toast('Sending a test alert...');
+  log('Test from the ?test link');
   fetch(url('test_tube'),{method:'POST',body:'Test alert from the birthday page'})
-    .then(r=>r.ok?toast('Test alert sent. Check your phone.'+(quiet?' (Normal visits from this browser are muted.)':'')):r.json().then(j=>toast('Alert failed: '+(j.error||('error '+r.status))),()=>toast('Alert failed: error '+r.status)))
+    .then(r=>r.ok?toast('Test alert sent. Check your phone. A test row was also sent to your visit log.'+(quiet?' (Normal visits from this browser are muted.)':'')):r.json().then(j=>toast('Alert failed: '+(j.error||('error '+r.status))),()=>toast('Alert failed: error '+r.status)))
     .catch(e=>toast('Alert failed: could not reach ntfy. '+(e&&e.message||'')));
-}else ping('Someone just opened the birthday page','birthday');
+}else ping('Someone just opened the birthday page','birthday','Opened the page');
 const st=document.getElementById('status');let blown=false;
-if(st)new MutationObserver(()=>{if(!blown&&st.textContent.startsWith('Wish made')){blown=true;ping('The candles were just blown out. Wish made!','candle')}}).observe(st,{childList:true,characterData:true,subtree:true});
+if(st)new MutationObserver(()=>{if(!blown&&st.textContent.startsWith('Wish made')){blown=true;ping('The candles were just blown out. Wish made!','candle','Blew out the candles')}}).observe(st,{childList:true,characterData:true,subtree:true});
 }
 </script>
 </body>
